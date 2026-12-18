@@ -1,4 +1,7 @@
-export function commandExit() {
-    console.log("Closing the Pokedex... Goodbye!")
-    process.exit(0)
+import { State } from "./state.js";
+
+export function commandExit(state: State) {
+    console.log("Closing the Pokedex... Goodbye!");
+    state.repl.close();
+    process.exit(0);
 }

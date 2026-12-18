@@ -1,5 +1,6 @@
 import { createInterface } from "node:readline";
 import { getCommands } from "./command.js";
+import { State } from "./state.js";
 
 export function cleanInput(input: string): string[] {
     const words = input.split(" ");
@@ -8,24 +9,18 @@ export function cleanInput(input: string): string[] {
     return cleanWords;
 }
 
-export function startREPL() {
-    const repl = createInterface({
-        input: process.stdin,
-        output: process.stdout,
-        prompt: "Pokedex > ",
-    });
-    repl.prompt()
-    repl.on("line", (input) => {
+export function startREPL(state: State) {
+    state.repl.prompt()
+    state.repl.on("line", (input) => {
         if (input === "") {
-            repl.prompt();
+            state.repl.prompt();
             return;
         }
         const words = cleanInput(input);
         const command = words[0]
-        const command_registry = getCommands();
-        if (command in command_registry) {
+        if (command in state.commands) {
             try {
-                command_registry[command].callback(command_registry);
+                state.commands[command].callback(state);
             } catch (err) {
                 console.error(err);
             }
@@ -33,7 +28,7 @@ export function startREPL() {
         else {
             console.log("Unknown command")
         }
-        repl.prompt();
+        state.repl.prompt();
         return;
     })
 }

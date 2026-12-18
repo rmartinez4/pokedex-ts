@@ -1,8 +1,8 @@
-import { CLICommand } from "./command.js";
+import { State } from "./state.js";
 
-export function commandHelp(commandRegistry: Record<string, CLICommand>) {
+export function commandHelp(state: State) {
     console.log("Welcome to the Pokedex!\nUsage:\n")
-    for (const command of Object.values(commandRegistry)) {
+    for (const command of Object.values(state.commands)) {
         console.log(`${command.name}: ${command.description}`)
     }
 }
