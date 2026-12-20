@@ -1,5 +1,3 @@
-import { createInterface } from "node:readline";
-import { getCommands } from "./command.js";
 import { State } from "./state.js";
 
 export function cleanInput(input: string): string[] {
@@ -11,7 +9,7 @@ export function cleanInput(input: string): string[] {
 
 export function startREPL(state: State) {
     state.repl.prompt()
-    state.repl.on("line", (input) => {
+    state.repl.on("line", async (input) => {
         if (input === "") {
             state.repl.prompt();
             return;
@@ -20,7 +18,7 @@ export function startREPL(state: State) {
         const command = words[0]
         if (command in state.commands) {
             try {
-                state.commands[command].callback(state);
+                await state.commands[command].callback(state);
             } catch (err) {
                 console.error(err);
             }

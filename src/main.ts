@@ -2,8 +2,8 @@ import { cleanInput, startREPL } from "./repl.js";
 import { initState } from "./state.js";
 
 function main() {
-    const state = initState();
-    startREPL(state);
+    try { startREPL(initState()); }
+    catch (err) { console.log(err); }
 }
 
 main();
