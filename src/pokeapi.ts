@@ -9,13 +9,23 @@ export class PokeAPI {
   }
 
   async fetchLocations(pageURL?: string): Promise<ShallowLocations> {
-    const url = pageURL ?? PokeAPI.baseURL + "/location-area/";
-    return (await makeRequest(url, this.#cache)) as ShallowLocations;
+    const url = pageURL ?? `${PokeAPI.baseURL}/location-area/`;
+    const data = await makeRequest(url, this.#cache);
+    return data as ShallowLocations;
   }
 
   async fetchLocation(locationName: string): Promise<Location> {
-    const url = PokeAPI.baseURL + "/location-area/" + locationName;
-    return (await makeRequest(url, this.#cache)) as Location;
+    const url = `${PokeAPI.baseURL}/location-area/${locationName}`;
+    const data = await makeRequest(url, this.#cache);
+    return data.location as Location;
+  }
+
+  async fetchPokemonsAtLocation(
+    locationName: string,
+  ): Promise<PokemonEncounters[]> {
+    const url = `${PokeAPI.baseURL}/location-area/${locationName}`;
+    const data = await makeRequest(url, this.#cache);
+    return data.pokemon_encounters as PokemonEncounters[];
   }
 
   closeCache() {
@@ -23,24 +33,22 @@ export class PokeAPI {
   }
 }
 
-async function makeRequest(url: string, cache: Cache) {
+export async function makeRequest(url: string, cache: Cache) {
   const options = { method: "GET" };
 
   // check if value is in cache
   const valueInCache = cache.get(url);
   if (valueInCache !== undefined) {
-    console.log("Cache hit!!");
     return valueInCache;
   }
-  console.log("Cache miss...");
 
+  // make an API request if data is not cache
   const response = await fetch(url, options);
   if (!response.ok) {
     throw new Error(
       `PokeAPI error (Status code ${response.status}): ${response.statusText}`,
     );
   }
-  console.log("Network request successful!!");
   const data = await response.json();
 
   // cache the data before returning it
@@ -57,6 +65,16 @@ export type ShallowLocations = {
 };
 
 export type Location = {
+  name: string;
+  url: string;
+};
+
+export type PokemonEncounters = {
+  pokemon: Pokemon;
+  versionDetails: object[];
+};
+
+export type Pokemon = {
   name: string;
   url: string;
 };
