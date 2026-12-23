@@ -72,12 +72,8 @@ export type LocationArea = {
 };
 
 export type LocationAreaWithIndex = {
-  id: number;
   name: string;
-  game_index: number;
-  encounter_method_rates: object[];
   location: Location
-  names: object[];
   pokemon_encounters: PokemonEncounters[];
 }
 
@@ -88,7 +84,6 @@ export type Location = {
 
 export type PokemonEncounters = {
   pokemon: Pokemon;
-  versionDetails: object[];
 };
 
 export type Pokemon = {
@@ -97,25 +92,23 @@ export type Pokemon = {
 };
 
 export type PokemonWithIndex = {
-  id: number;
   name: string;
   base_experience: number;
   height: number;
-  is_default: boolean;
-  order: number;
   weight: number;
-  abilities: object[];
-  past_abilities: object[];
-  forms: object[];
-  game_indices: object[];
-  held_items: object[];
-  location_area_encounters: string;
-  moves: object[]
-  species: object;
-  sprites: object;
-  cries: object;
-  stats: object[];
-  past_stats: object[];
-  types: object[];
-  past_types: object[];
+  stats: Stat[];
+  types: Type[];
+}
+
+export type Stat = {
+  base_stat: number,
+  stat: {
+    name: string;
+  };
+}
+
+export type Type = {
+  type: {
+    name: string;
+  };
 }
